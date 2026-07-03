@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TecParty — Eventos Universitarios</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── Header fijo con logo y navegación ──────────────────────────────── -->
+  <header>
+    <span class="logo" onclick="showView('view-events'); loadEvents()">TecParty</span>
+    <nav id="main-nav">
+      <!-- Los botones se muestran/ocultan según el estado de sesión via app.js -->
+      <button class="nav-btn" onclick="showView('view-events'); loadEvents()">Eventos</button>
+      <button class="nav-btn" id="nav-create" style="display:none"
+              onclick="showView('view-create')">Crear evento</button>
+      <button class="nav-btn" id="nav-myconfirms" style="display:none"
+              onclick="showView('view-myconfirms'); loadMyConfirms()">Mis confirmaciones</button>
+      <button class="nav-btn" id="nav-profile" style="display:none"
+              onclick="showView('view-profile'); loadProfile()">Perfil</button>
+      <button class="nav-btn" id="nav-login" onclick="showView('view-auth')">Acceder</button>
+      <button class="nav-btn" id="nav-logout" style="display:none"
+              onclick="logout()">Salir</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ── Vista: Autenticación (Login + Registro) ─────────────────────── -->
+    <section id="view-auth" class="view">
+      <div class="auth-container">
+        <h1 class="page-title">Bienvenido</h1>
+        <p class="page-subtitle">Inicia sesión o crea una cuenta para participar en eventos.</p>
+
+        <!-- Tabs para alternar entre Login y Registro -->
+        <div class="auth-tabs">
+          <button class="auth-tab active" onclick="switchAuthTab('login')">Iniciar sesión</button>
+          <button class="auth-tab" onclick="switchAuthTab('register')">Crear cuenta</button>
+        </div>
+
+        <!-- Panel de Login -->
+        <div id="panel-login" class="auth-panel active">
+          <div id="login-error" class="error-banner"></div>
+          <div class="form-group">
+            <label for="loginEmail">Correo electrónico</label>
+            <input type="email" id="loginEmail" placeholder="tu@correo.edu" />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Contraseña</label>
+            <input type="password" id="loginPassword" placeholder="Tu contraseña"
+                   onkeydown="if(event.key==='Enter') login()" />
+          </div>
+          <div class="action-row">
+            <button class="btn-primary" onclick="login()">Iniciar sesión</button>
+          </div>
+        </div>
+
+        <!-- Panel de Registro -->
+        <div id="panel-register" class="auth-panel">
+          <div id="register-error" class="error-banner"></div>
+          <div class="form-group">
+            <label for="registerName">Nombre completo</label>
+            <input type="text" id="registerName" placeholder="Tu nombre" />
+          </div>
+          <div class="form-group">
+            <label for="registerEmail">Correo electrónico</label>
+            <input type="email" id="registerEmail" placeholder="tu@correo.edu" />
+          </div>
+          <div class="form-group">
+            <label for="registerPassword">Contraseña</label>
+            <input type="password" id="registerPassword" placeholder="Mínimo 6 caracteres" />
+          </div>
+          <div class="action-row">
+            <button class="btn-primary" onclick="register()">Crear cuenta</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Vista: Lista de Eventos ─────────────────────────────────────── -->
+    <section id="view-events" class="view active">
+      <h1 class="page-title">Eventos</h1>
+
+      <!-- Filtros por categoría -->
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterEvents(this, '')">Todos</button>
+        <button class="filter-btn" onclick="filterEvents(this, 'fiesta')">Fiesta</button>
+        <button class="filter-btn" onclick="filterEvents(this, 'academico')">Academico</button>
+        <button class="filter-btn" onclick="filterEvents(this, 'deportivo')">Deportivo</button>
+        <button class="filter-btn" onclick="filterEvents(this, 'cultural')">Cultural</button>
+        <button class="filter-btn" onclick="filterEvents(this, 'otro')">Otro</button>
+      </div>
+
+      <!-- Contenedor donde app.js inyecta las tarjetas de evento -->
+      <div id="events-grid" class="events-grid">
+        <div class="loading">Cargando eventos...</div>
+      </div>
+    </section>
+
+    <!-- ── Vista: Detalle de un Evento ────────────────────────────────── -->
+    <section id="view-detail" class="view">
+      <!-- El contenido se inyecta dinamicamente por loadEventDetail() en app.js -->
+      <div id="detail-content"></div>
+    </section>
+
+    <!-- ── Vista: Crear Evento ─────────────────────────────────────────── -->
+    <section id="view-create" class="view">
+      <h1 class="page-title">Crear evento</h1>
+      <div id="create-error" class="error-banner"></div>
+
+      <div style="max-width: 600px;">
+        <div class="form-group">
+          <label for="evTitle">Titulo del evento</label>
+          <input type="text" id="evTitle" placeholder="Ej: Fiesta de bienvenida" />
+        </div>
+        <div class="form-group">
+          <label for="evDescription">Descripcion</label>
+          <textarea id="evDescription" placeholder="Describe el evento..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="evCategory">Categoria</label>
+          <select id="evCategory">
+            <option value="fiesta">Fiesta</option>
+            <option value="academico">Academico</option>
+            <option value="deportivo">Deportivo</option>
+            <option value="cultural">Cultural</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="evLocation">Ubicacion</label>
+          <input type="text" id="evLocation" placeholder="Ej: Auditorio ITT" />
+        </div>
+        <div class="form-group">
+          <label for="evStartDate">Fecha y hora de inicio</label>
+          <input type="datetime-local" id="evStartDate" />
+        </div>
+        <div class="form-group">
+          <label for="evEndDate">Fecha y hora de fin (opcional)</label>
+          <input type="datetime-local" id="evEndDate" />
+        </div>
+        <div class="form-group">
+          <label for="evImageUrl">URL de imagen (opcional)</label>
+          <input type="url" id="evImageUrl" placeholder="https://..." />
+        </div>
+        <div class="form-group">
+          <label for="evCapacity">Capacidad maxima (0 = ilimitada)</label>
+          <input type="number" id="evCapacity" placeholder="0" min="0" value="0" />
+        </div>
+        <div class="action-row">
+          <button class="btn-primary" onclick="crearEvento()">Publicar evento</button>
+          <button class="btn-secondary" onclick="showView('view-events')">Cancelar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Vista: Mis Confirmaciones ──────────────────────────────────── -->
+    <section id="view-myconfirms" class="view">
+      <h1 class="page-title">Mis confirmaciones</h1>
+      <!-- Lista generada dinamicamente por loadMyConfirms() en app.js -->
+      <div id="myconfirms-list"></div>
+    </section>
+
+    <!-- ── Vista: Perfil del Usuario ──────────────────────────────────── -->
+    <section id="view-profile" class="view">
+      <h1 class="page-title">Mi perfil</h1>
+      <!-- Datos inyectados por loadProfile() en app.js -->
+      <div id="profile-content"></div>
+    </section>
+
+  </main>
+
+  <!-- Cargar la logica de la aplicacion al final del body -->
+  <script src="app.js"></script>
+
+</body>
+</html>

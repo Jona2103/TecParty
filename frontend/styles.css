@@ -1,0 +1,513 @@
+/* styles.css — TecParty · Diseño minimalista estilo Apple */
+
+/* ── Tokens de diseño ──────────────────────────────────────────────────────── */
+:root {
+  /* Superficies en escala de grises, sin tinte */
+  --bg:            #ffffff;
+  --bg-elevated:   #fbfbfd;
+  --surface:       #ffffff;
+  --border:        #d2d2d7;
+  --divider:       #f5f5f7;
+
+  /* Texto */
+  --text:          #1d1d1f;
+  --text-secondary:#6e6e73;
+  --text-tertiary: #86868b;
+
+  /* Acento único — azul de sistema */
+  --accent:        #0071e3;
+  --accent-hover:  #0077ed;
+  --danger:        #b00020;
+
+  /* Tipografía — pila del sistema */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+          "Helvetica Neue", system-ui, "Segoe UI", Roboto, sans-serif;
+
+  /* Escala tipográfica restringida */
+  --fs-display: 40px;
+  --fs-title:   24px;
+  --fs-body:    15px;
+  --fs-meta:    13px;
+
+  /* Pesos */
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semi:    600;
+
+  /* Radios */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+
+  /* Espaciado generoso */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+
+  /* Sombra solo en hover */
+  --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* ── Reset ─────────────────────────────────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+/* ── Header ────────────────────────────────────────────────────────────────── */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--s-6);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: var(--fw-semi);
+  color: var(--text);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* ── Navegación principal ──────────────────────────────────────────────────── */
+nav {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-sm);
+  transition: color 0.15s ease;
+}
+
+.nav-btn:hover { color: var(--text); }
+.nav-btn.active { color: var(--text); }
+
+/* ── Layout principal ──────────────────────────────────────────────────────── */
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--s-7) var(--s-6);
+}
+
+/* ── Sistema de vistas ─────────────────────────────────────────────────────── */
+/* Todas las vistas ocultas por defecto; .active la muestra */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ── Títulos de página ─────────────────────────────────────────────────────── */
+.page-title {
+  font-size: var(--fs-display);
+  font-weight: var(--fw-semi);
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: var(--s-5);
+}
+
+.page-subtitle {
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  margin-bottom: var(--s-6);
+}
+
+/* ── Botones ───────────────────────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--r-sm);
+  padding: 12px 22px;
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  text-decoration: none;
+}
+.btn-primary:hover { background: var(--accent-hover); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 12px 22px;
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+.btn-secondary:hover { border-color: var(--text-secondary); }
+
+.btn-danger {
+  background: none;
+  border: none;
+  color: var(--danger);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  padding: 12px 22px;
+}
+
+/* ── Formularios ───────────────────────────────────────────────────────────── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin-bottom: var(--s-4);
+}
+
+label {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+}
+
+input, select, textarea {
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  color: var(--text);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 0.15s ease;
+  width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+}
+
+textarea { resize: vertical; min-height: 100px; }
+
+/* ── Grid de tarjetas de evento ────────────────────────────────────────────── */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--s-5);
+  margin-top: var(--s-5);
+}
+
+/* ── Tarjeta de evento ─────────────────────────────────────────────────────── */
+.event-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--s-5);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.event-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Imagen del evento en relación 16:9 */
+.event-card-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+  margin-bottom: var(--s-3);
+  background: var(--divider);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  font-size: var(--fs-meta);
+}
+.event-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+}
+
+/* Badge de categoría — texto sin fondo */
+.event-category {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--s-2);
+}
+
+.event-title {
+  font-size: var(--fs-title);
+  font-weight: var(--fw-semi);
+  color: var(--text);
+  letter-spacing: -0.01em;
+  margin-bottom: var(--s-2);
+  line-height: 1.3;
+}
+
+.event-meta {
+  font-size: var(--fs-meta);
+  color: var(--text-secondary);
+  margin-bottom: var(--s-1);
+}
+
+/* ── Vista de detalle de evento ────────────────────────────────────────────── */
+.detail-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--r-lg);
+  background: var(--divider);
+  margin-bottom: var(--s-6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+}
+.detail-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--r-lg);
+}
+
+.detail-description {
+  color: var(--text-secondary);
+  margin: var(--s-4) 0 var(--s-6);
+  line-height: 1.7;
+}
+
+/* Sección de asistentes */
+.attendance-section {
+  border-top: 1px solid var(--divider);
+  padding-top: var(--s-5);
+  margin-top: var(--s-6);
+}
+
+.attendance-counts {
+  display: flex;
+  gap: var(--s-6);
+  margin-bottom: var(--s-5);
+}
+
+.attendance-count-item {
+  text-align: center;
+}
+
+.attendance-count-item .count {
+  font-size: var(--fs-title);
+  font-weight: var(--fw-semi);
+  color: var(--text);
+}
+
+.attendance-count-item .label {
+  font-size: var(--fs-meta);
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* ── Selector de status RSVP estilo iOS ────────────────────────────────────── */
+.rsvp-segment {
+  display: inline-flex;
+  background: var(--bg-elevated);
+  border-radius: var(--r-sm);
+  padding: 3px;
+  gap: 2px;
+  margin-bottom: var(--s-4);
+}
+
+.rsvp-segment button {
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-family: var(--font);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.rsvp-segment button.selected {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ── Filtros de categoría ──────────────────────────────────────────────────── */
+.filters {
+  display: flex;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-5);
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-family: var(--font);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+/* ── Tabs de autenticación ─────────────────────────────────────────────────── */
+.auth-container {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--s-6);
+}
+
+.auth-tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: var(--s-3) var(--s-5);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  margin-bottom: -1px;
+}
+.auth-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.auth-panel { display: none; }
+.auth-panel.active { display: block; }
+
+/* ── Mensajes de error ─────────────────────────────────────────────────────── */
+.error-banner {
+  background: #fef2f2;
+  color: var(--danger);
+  border-radius: var(--r-sm);
+  padding: var(--s-3) var(--s-4);
+  font-size: var(--fs-meta);
+  margin-bottom: var(--s-4);
+  display: none;
+}
+.error-banner.visible { display: block; }
+
+/* ── Estados vacíos ────────────────────────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  color: var(--text-tertiary);
+  padding: var(--s-8) 0;
+  font-size: var(--fs-body);
+}
+
+/* ── Tarjeta de confirmación (mis-confirmaciones) ──────────────────────────── */
+.confirm-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--s-4) var(--s-5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--s-3);
+}
+
+.confirm-status {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+/* ── Perfil de usuario ─────────────────────────────────────────────────────── */
+.profile-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--s-6);
+  max-width: 480px;
+}
+
+.profile-name {
+  font-size: var(--fs-title);
+  font-weight: var(--fw-semi);
+  color: var(--text);
+  margin-bottom: var(--s-2);
+}
+
+.profile-field {
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  margin-bottom: var(--s-2);
+}
+
+/* ── Separador ─────────────────────────────────────────────────────────────── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--divider);
+  margin: var(--s-5) 0;
+}
+
+/* ── Botones de acción alineados ───────────────────────────────────────────── */
+.action-row {
+  display: flex;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+  flex-wrap: wrap;
+}
+
+/* ── Cargando ──────────────────────────────────────────────────────────────── */
+.loading {
+  color: var(--text-tertiary);
+  font-size: var(--fs-body);
+  padding: var(--s-7) 0;
+  text-align: center;
+}

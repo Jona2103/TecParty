@@ -1,0 +1,87 @@
+# TecParty — orquestación de microservicios con Docker Compose
+# Levanta los 5 servicios en la red interna tecparty-net
+services:
+
+  #   Auth Service  
+  # Registro, login y verificación de JWT (REST, puerto 3000)
+  auth-service:
+    build: ./auth-service
+    container_name: auth-service
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGO_URI=${AUTH_MONGO_URI}
+      - JWT_SECRET=${JWT_SECRET}
+      - PORT=3000
+    networks:
+      - tecparty-net
+    restart: unless-stopped
+
+  #   Event Service  
+  # CRUD REST de eventos universitarios; requiere JWT para escritura (puerto 3001)
+  event-service:
+    build: ./event-service
+    container_name: event-service
+    ports:
+      - "3001:3001"
+    environment:
+      - MONGO_URI=${EVENT_MONGO_URI}
+      - AUTH_SERVICE_URL=http://auth-service:3000
+      - PORT=3001
+    networks:
+      - tecparty-net
+    depends_on:
+      - auth-service
+    restart: unless-stopped
+
+  #   Confirm Service  
+  # Confirmaciones de asistencia (RSVP) vía GraphQL (puerto 4001)
+  confirm-service:
+    build: ./confirm-service
+    container_name: confirm-service
+    ports:
+      - "4001:4001"
+    environment:
+      - MONGO_URI=${CONFIRM_MONGO_URI}
+      - PORT=4001
+    networks:
+      - tecparty-net
+    restart: unless-stopped
+
+  #   API Gateway   
+  # Único punto de entrada: GraphQL unificado + verificación JWT (puerto 5000)
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - AUTH_SERVICE_URL=http://auth-service:3000
+      - EVENT_SERVICE_URL=http://event-service:3001
+      - CONFIRM_SERVICE_URL=http://confirm-service:4001
+    networks:
+      - tecparty-net
+    depends_on:
+      - auth-service
+      - event-service
+      - confirm-service
+    restart: unless-stopped
+
+  #   Frontend (nginx estático)  
+  # Sirve index.html en puerto 8080 mediante nginx
+  frontend:
+    build: ./frontend
+    container_name: tecparty-frontend
+    ports:
+      - "8080:80"
+    networks:
+      - tecparty-net
+    depends_on:
+      - api-gateway
+    restart: unless-stopped
+
+# Red interna compartida por todos los servicios
+networks:
+  tecparty-net:
+    driver: bridge
